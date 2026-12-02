@@ -1,0 +1,22 @@
+import requests
+
+def chercher_taux(base, quote):
+    url = f"https://api.frankfurter.dev/v2/rate/{base}/{quote}"
+    try:
+        reponse = requests.get(url, timeout=10)
+    except requests.exceptions.RequestException:
+        print("  Pas de connexion au reseau.")
+        return None
+    if reponse.status_code != 200:
+        print("  Devise introuvable ou erreur serveur.")
+        return None
+    data = reponse.json()
+    return data["rate"]
+
+# Saisie des deux devises
+base = input("Devise de départ (ex: EUR) : ").strip().upper()
+quote = input("Devise d'arrivée (ex: TND) : ").strip().upper()
+
+taux = chercher_taux(base, quote)
+if taux is not None:
+    print(f"1 {base} = {taux} {quote}")
