@@ -13,12 +13,6 @@ def chercher_taux(base, quote):
     data = reponse.json()
     return data["rate"]
 
-# Saisie des deux devises
-base = input("Devise de départ (ex: EUR) : ").strip().upper()
-quote = input("Devise d'arrivée (ex: TND) : ").strip().upper()
 
-taux = chercher_taux(base, quote)
-if taux is not None:
-    print(f"1 {base} = {taux} {quote}")
 
     

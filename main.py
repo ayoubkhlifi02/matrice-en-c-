@@ -1,19 +1,7 @@
 import requests
+from rate import chercher_taux
 
 BASE_URL = "https://api.frankfurter.dev/v2"
-
-
-def chercher_taux(base, quote):
-    url = f"{BASE_URL}/rate/{base}/{quote}"
-    try:
-        reponse = requests.get(url, timeout=10)
-    except requests.exceptions.RequestException:
-        print("  Pas de connexion au reseau.")
-        return None
-    if reponse.status_code != 200:
-        print("  Devise introuvable ou erreur serveur.")
-        return None
-    return reponse.json()["rate"]
 
 
 def top_3(base="EUR"):
