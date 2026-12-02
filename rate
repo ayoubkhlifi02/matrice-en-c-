@@ -20,3 +20,5 @@ quote = input("Devise d'arrivée (ex: TND) : ").strip().upper()
 taux = chercher_taux(base, quote)
 if taux is not None:
     print(f"1 {base} = {taux} {quote}")
+
+    
